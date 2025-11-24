@@ -1,0 +1,71 @@
+                       ┌────────────────────────┐
+                       │      INICIO DEL PROGRAMA       │
+                       └───────────────┬────────┘
+                                       │
+                                       ▼
+                      ┌──────────────────────────────────┐
+                      │ Cargar ingredientes desde SQLite │
+                      └───────────────────┬──────────────┘
+                                          │
+                                          ▼
+                      ┌──────────────────────────────────┐
+                      │ Crear tablas "platos" y          │
+                      │ "platos_ingredientes" si no existen │
+                      └───────────────────┬──────────────┘
+                                          │
+                                          ▼
+                      ┌──────────────────────────────────┐
+                      │ Cargar platos guardados desde DB │
+                      └───────────────────┬──────────────┘
+                                          │
+                                          ▼
+                       ┌───────────────────────────────┐
+                       │ MOSTRAR MENÚ PRINCIPAL         │
+                       └───────────┬───────────────────┘
+                                   │
+           ┌───────────────────────┼─────────────────────────┐
+           ▼                       ▼                         ▼
+  ┌────────────────┐    ┌─────────────────────┐    ┌──────────────────────┐
+  │ 1. Ver         │    │ 2. Crear Plato      │    │ 3. Ver Platos        │
+  │ Ingredientes   │    │ Nuevo               │    │ Guardados            │
+  └───────┬────────┘    └─────────┬──────────┘    └──────────┬───────────┘
+          │                       │                            │
+          ▼                       ▼                            ▼
+ Muestra lista            Pide nombre, raciones,      Muestra lista de platos
+ de ingredientes          precio, y permite agregar   cargados desde memoria y DB
+                          ingredientes desde la BD
+                          ▼
+                ┌──────────────────────────────┐
+                │ Guardar plato en SQLite      │
+                │ + guardar ingredientes usados│
+                └──────────────┬──────────────┘
+                               │
+                               ▼
+                           Regresar al menú
+                               │
+                               ▼
+           ┌────────────────────┼───────────────────────────┐
+           ▼                    ▼                           ▼
+ ┌──────────────────┐  ┌─────────────────────────┐  ┌─────────────────────────┐
+ │ 4. Analizar       │  │ 5. Buscar Plato         │  │ 6. Filtrar con Regex    │
+ │ Costo + Nutrición │  │ por Texto              │  │                         │
+ └─────────┬─────────┘  └─────────┬──────────────┘  └────────────┬──────────┘
+           │                      │                            │
+           ▼                      ▼                            ▼
+ Mostrar detalle de       Mostrar lista de platos       Mostrar lista filtrada
+ costos, calorías,        cuyo nombre contenga          según la expresión regular
+ macros y barra           texto ingresado                ingresada
+ nutrimental
+           │
+           ▼
+     Regresar menú
+           │
+           ▼
+               ┌───────────────────────────────┐
+               │ 7. Salir del Programa         │
+               └───────────────┬──────────────┘
+                               │
+                               ▼
+                        ┌────────────┐
+                        │  FIN       │
+                        └────────────┘
